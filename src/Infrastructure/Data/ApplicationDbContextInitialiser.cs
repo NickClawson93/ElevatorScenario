@@ -61,29 +61,34 @@ public class ApplicationDbContextInitialiser
 
     public async Task TrySeedAsync()
     {
-        // Seed elevators if none exist
-        if (!_context.Elevators.Any())
+        List<Floor> floors = new List<Floor>();
+        List<ElevatorCar> elevators = new List<ElevatorCar>();
+        List<FloorRequest> floorRequests = new List<FloorRequest>();
+
+        floors.AddRange(new[]
         {
-            var elevators = new[]
-            {
-                new ElevatorCar { Floor = 1 },
-                new ElevatorCar { Floor = 5 }
-            };
+            new Floor { Id = 1, Level = 1 },
+            new Floor { Id = 2, Level = 2 },
+            new Floor { Id = 3, Level = 3 },
+            new Floor { Id = 4, Level = 4 },
+            new Floor { Id = 5, Level = 5 }
+        });
 
-            await _context.Elevators.AddRangeAsync(elevators);
-        }
-
-        // Seed a few floor requests if none exist
-        if (!_context.FloorRequests.Any())
+        elevators.AddRange(new[]
         {
-            var requests = new[]
-            {
-                new FloorRequest { ElevatorId = 1, RequestedFloor = 3 },
-                new FloorRequest { ElevatorId = 2, RequestedFloor = 1 }
-            };
+            new ElevatorCar { Id = 1, FloorId = floors.First().Id },
+            new ElevatorCar { Id = 2, FloorId = floors.Last().Id }
+        });
 
-            await _context.FloorRequests.AddRangeAsync(requests);
-        }
+        floorRequests.AddRange(new[]
+        {
+            new FloorRequest { Id = 1, ElevatorCarId = elevators.First().Id, RequestedFloorId = floors[2].Id },
+            new FloorRequest { Id = 2, ElevatorCarId = elevators.Last().Id, RequestedFloorId = floors[0].Id }
+        });
+
+        await _context.Floors.AddRangeAsync(floors);
+        await _context.Elevators.AddRangeAsync(elevators);
+        await _context.FloorRequests.AddRangeAsync(floorRequests);
 
         await _context.SaveChangesAsync();
     }

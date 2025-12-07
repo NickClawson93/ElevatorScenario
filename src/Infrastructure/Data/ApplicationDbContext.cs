@@ -15,6 +15,8 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>, IApplicatio
 
     public DbSet<ElevatorCar> Elevators => Set<ElevatorCar>();
     public DbSet<FloorRequest> FloorRequests => Set<FloorRequest>();
+    public DbSet<Floor> Floors => Set<Floor>();
+
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

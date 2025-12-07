@@ -6,12 +6,24 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/ElevatorController": {
+    "/api/ElevatorController/{elevatorId}/requested-floors": {
       "get": {
         "tags": [
           "ElevatorController"
         ],
-        "operationId": "GetRequestedFloors",
+        "operationId": "GetApiElevatorControllerRequestedFloors",
+        "parameters": [
+          {
+            "name": "elevatorId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-position": 1
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -40,11 +52,11 @@
             "type": "integer",
             "format": "int32"
           },
-          "elevatorId": {
+          "elevatorCarId": {
             "type": "integer",
             "format": "int32"
           },
-          "requestedFloor": {
+          "requestedFloorId": {
             "type": "integer",
             "format": "int32"
           }

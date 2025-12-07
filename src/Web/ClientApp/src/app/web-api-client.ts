@@ -15,7 +15,7 @@ import { HttpClient, HttpHeaders, HttpResponse, HttpResponseBase } from '@angula
 export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL');
 
 export interface IElevatorControllerClient {
-    getRequestedFloors(): Observable<FloorRequest[]>;
+    getApiElevatorControllerRequestedFloors(elevatorId: number): Observable<FloorRequest[]>;
 }
 
 @Injectable({
@@ -31,8 +31,11 @@ export class ElevatorControllerClient implements IElevatorControllerClient {
         this.baseUrl = baseUrl ?? "";
     }
 
-    getRequestedFloors(): Observable<FloorRequest[]> {
-        let url_ = this.baseUrl + "/api/ElevatorController";
+    getApiElevatorControllerRequestedFloors(elevatorId: number): Observable<FloorRequest[]> {
+        let url_ = this.baseUrl + "/api/ElevatorController/{elevatorId}/requested-floors";
+        if (elevatorId === undefined || elevatorId === null)
+            throw new globalThis.Error("The parameter 'elevatorId' must be defined.");
+        url_ = url_.replace("{elevatorId}", encodeURIComponent("" + elevatorId));
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -44,11 +47,11 @@ export class ElevatorControllerClient implements IElevatorControllerClient {
         };
 
         return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processGetRequestedFloors(response_);
+            return this.processGetApiElevatorControllerRequestedFloors(response_);
         })).pipe(_observableCatch((response_: any) => {
             if (response_ instanceof HttpResponseBase) {
                 try {
-                    return this.processGetRequestedFloors(response_ as any);
+                    return this.processGetApiElevatorControllerRequestedFloors(response_ as any);
                 } catch (e) {
                     return _observableThrow(e) as any as Observable<FloorRequest[]>;
                 }
@@ -57,7 +60,7 @@ export class ElevatorControllerClient implements IElevatorControllerClient {
         }));
     }
 
-    protected processGetRequestedFloors(response: HttpResponseBase): Observable<FloorRequest[]> {
+    protected processGetApiElevatorControllerRequestedFloors(response: HttpResponseBase): Observable<FloorRequest[]> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -89,8 +92,8 @@ export class ElevatorControllerClient implements IElevatorControllerClient {
 
 export class FloorRequest implements IFloorRequest {
     id?: number;
-    elevatorId?: number;
-    requestedFloor?: number;
+    elevatorCarId?: number;
+    requestedFloorId?: number;
 
     constructor(data?: IFloorRequest) {
         if (data) {
@@ -104,8 +107,8 @@ export class FloorRequest implements IFloorRequest {
     init(_data?: any) {
         if (_data) {
             this.id = _data["id"];
-            this.elevatorId = _data["elevatorId"];
-            this.requestedFloor = _data["requestedFloor"];
+            this.elevatorCarId = _data["elevatorCarId"];
+            this.requestedFloorId = _data["requestedFloorId"];
         }
     }
 
@@ -119,16 +122,16 @@ export class FloorRequest implements IFloorRequest {
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
         data["id"] = this.id;
-        data["elevatorId"] = this.elevatorId;
-        data["requestedFloor"] = this.requestedFloor;
+        data["elevatorCarId"] = this.elevatorCarId;
+        data["requestedFloorId"] = this.requestedFloorId;
         return data;
     }
 }
 
 export interface IFloorRequest {
     id?: number;
-    elevatorId?: number;
-    requestedFloor?: number;
+    elevatorCarId?: number;
+    requestedFloorId?: number;
 }
 
 export class SwaggerException extends Error {

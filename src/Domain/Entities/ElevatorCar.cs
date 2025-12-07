@@ -4,7 +4,9 @@ using System.Text;
 
 namespace ElevatorScenario.Domain.Entities;
 
-public class ElevatorCar: BaseEntity
+public class ElevatorCar
 {
-    public int Floor { get; set; }
+    public int Id { get; set; }
+    public int FloorId { get; set; }
+    public ICollection<FloorRequest> FloorRequests { get; set; } = new List<FloorRequest>();
 }

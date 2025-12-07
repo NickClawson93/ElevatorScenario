@@ -22,9 +22,12 @@ export class AuthorizeInterceptor implements HttpInterceptor {
         return throwError(() => error);
       }),
       // HACK: As of .NET 8 preview 5, some non-error responses still need to be redirected to login page.
-      map((event: HttpEvent<any>) => {2
+      map((event: HttpEvent<any>) => {
         if (event instanceof HttpResponse && event.url?.startsWith(this.loginUrl)) {
-          window.location.href = `${this.loginUrl}?ReturnUrl=${window.location.pathname}`;
+          // only redirect when the app is already running (avoid redirecting the temporary landing page)
+          if (window.location.pathname !== '/' && !window.location.pathname.startsWith('/_blazor')) {
+            window.location.href = `${this.loginUrl}?ReturnUrl=${window.location.pathname}`;
+          }
         }
         return event;
       }));

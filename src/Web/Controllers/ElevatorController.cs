@@ -8,13 +8,13 @@ public class ElevatorController : EndpointGroupBase
 {
     public override void Map(RouteGroupBuilder groupBuilder)
     {
-        groupBuilder.MapGet(GetRequestedFloors);
+        groupBuilder.MapGet("/{elevatorId}/requested-floors", GetRequestedFloors);
     }
 
-    public async Task<Ok<List<FloorRequest>>> GetRequestedFloors(ISender sender, [AsParameters] GetRequestedFloorsQuery query)
+    public async Task<Ok<List<FloorRequest>>> GetRequestedFloors(ISender sender, int elevatorId)
     {
+        var query = new GetRequestedFloorsQuery { ElevatorId = elevatorId };
         var result = await sender.Send(query);
-
         return TypedResults.Ok(result);
     }
 

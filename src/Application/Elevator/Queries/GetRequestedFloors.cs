@@ -8,7 +8,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ElevatorScenario.Application.Elevator.Queries;
 
-public record GetRequestedFloorsQuery : IRequest<List<FloorRequest>>;
+public record GetRequestedFloorsQuery : IRequest<List<FloorRequest>>
+{
+    public int ElevatorId { get; set; }
+}
 
 public class GetRequestedFloorsQueryHandler : IRequestHandler<GetRequestedFloorsQuery, List<FloorRequest>>
 {
@@ -21,6 +24,8 @@ public class GetRequestedFloorsQueryHandler : IRequestHandler<GetRequestedFloors
 
     public async Task<List<FloorRequest>> Handle(GetRequestedFloorsQuery request, CancellationToken cancellationToken)
     {
-        return await _context.FloorRequests.ToListAsync(cancellationToken);
+        return await _context.FloorRequests
+            .Where(fr => fr.ElevatorCarId == request.ElevatorId)
+            .ToListAsync(cancellationToken);
     }
 }

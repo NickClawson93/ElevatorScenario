@@ -7,6 +7,6 @@ namespace ElevatorScenario.Domain.Entities;
 public class FloorRequest
 {
     public int Id { get; set; }
-    public int ElevatorId { get; set; }
-    public int RequestedFloor { get; set; }
+    public int ElevatorCarId { get; set; }
+    public int RequestedFloorId { get; set; }
 }
