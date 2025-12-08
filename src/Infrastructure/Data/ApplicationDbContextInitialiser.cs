@@ -59,6 +59,7 @@ public class ApplicationDbContextInitialiser
         }
     }
 
+    // *NTC Simple seed data for testing purposes
     public async Task TrySeedAsync()
     {
         List<Floor> floors = new List<Floor>();
@@ -76,8 +77,8 @@ public class ApplicationDbContextInitialiser
 
         elevators.AddRange(new[]
         {
-            new ElevatorCar { Id = 1, FloorId = floors.First().Id },
-            new ElevatorCar { Id = 2, FloorId = floors.Last().Id }
+            new ElevatorCar { Id = 1, FloorId = floors.First().Id, Floor = floors.First() },
+            new ElevatorCar { Id = 2, FloorId = floors.Last().Id, Floor = floors.Last() }
         });
 
         floorRequests.AddRange(new[]

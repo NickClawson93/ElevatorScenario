@@ -16,6 +16,9 @@ export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL');
 
 export interface IElevatorControllerClient {
     getApiElevatorControllerRequestedFloors(elevatorId: number): Observable<FloorRequest[]>;
+    getApiElevatorControllerNextRequestedFloor(elevatorId: number): Observable<FloorRequest>;
+    postApiElevatorControllerRequestToFloor(elevatorId: number, level: number): Observable<FloorRequest[]>;
+    postApiElevatorControllerRequestFromFloor(level: number): Observable<FloorRequest[]>;
 }
 
 @Injectable({
@@ -61,6 +64,179 @@ export class ElevatorControllerClient implements IElevatorControllerClient {
     }
 
     protected processGetApiElevatorControllerRequestedFloors(response: HttpResponseBase): Observable<FloorRequest[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FloorRequest.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    getApiElevatorControllerNextRequestedFloor(elevatorId: number): Observable<FloorRequest> {
+        let url_ = this.baseUrl + "/api/ElevatorController/{elevatorId}/next-requested-floor";
+        if (elevatorId === undefined || elevatorId === null)
+            throw new globalThis.Error("The parameter 'elevatorId' must be defined.");
+        url_ = url_.replace("{elevatorId}", encodeURIComponent("" + elevatorId));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetApiElevatorControllerNextRequestedFloor(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetApiElevatorControllerNextRequestedFloor(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<FloorRequest>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<FloorRequest>;
+        }));
+    }
+
+    protected processGetApiElevatorControllerNextRequestedFloor(response: HttpResponseBase): Observable<FloorRequest> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = FloorRequest.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    postApiElevatorControllerRequestToFloor(elevatorId: number, level: number): Observable<FloorRequest[]> {
+        let url_ = this.baseUrl + "/api/ElevatorController/request-to-floor?";
+        if (elevatorId === undefined || elevatorId === null)
+            throw new globalThis.Error("The parameter 'elevatorId' must be defined and cannot be null.");
+        else
+            url_ += "elevatorId=" + encodeURIComponent("" + elevatorId) + "&";
+        if (level === undefined || level === null)
+            throw new globalThis.Error("The parameter 'level' must be defined and cannot be null.");
+        else
+            url_ += "level=" + encodeURIComponent("" + level) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processPostApiElevatorControllerRequestToFloor(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processPostApiElevatorControllerRequestToFloor(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<FloorRequest[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<FloorRequest[]>;
+        }));
+    }
+
+    protected processPostApiElevatorControllerRequestToFloor(response: HttpResponseBase): Observable<FloorRequest[]> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (Array.isArray(resultData200)) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FloorRequest.fromJS(item));
+            }
+            else {
+                result200 = null as any;
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    postApiElevatorControllerRequestFromFloor(level: number): Observable<FloorRequest[]> {
+        let url_ = this.baseUrl + "/api/ElevatorController/request-from-floor?";
+        if (level === undefined || level === null)
+            throw new globalThis.Error("The parameter 'level' must be defined and cannot be null.");
+        else
+            url_ += "level=" + encodeURIComponent("" + level) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processPostApiElevatorControllerRequestFromFloor(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processPostApiElevatorControllerRequestFromFloor(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<FloorRequest[]>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<FloorRequest[]>;
+        }));
+    }
+
+    protected processPostApiElevatorControllerRequestFromFloor(response: HttpResponseBase): Observable<FloorRequest[]> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :

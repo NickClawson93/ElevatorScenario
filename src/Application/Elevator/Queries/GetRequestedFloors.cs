@@ -1,10 +1,5 @@
-﻿using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
-using ElevatorScenario.Application.Common.Interfaces;
+﻿using ElevatorScenario.Application.Common.Interfaces;
 using ElevatorScenario.Domain.Entities;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace ElevatorScenario.Application.Elevator.Queries;
 

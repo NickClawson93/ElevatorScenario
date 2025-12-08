@@ -9,6 +9,7 @@ public interface IApplicationDbContext
 {
     DbSet<ElevatorCar> Elevators { get; }
     DbSet<FloorRequest> FloorRequests { get; }
+    DbSet<Floor> Floors { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

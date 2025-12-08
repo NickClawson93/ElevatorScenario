@@ -40,6 +40,118 @@
           }
         }
       }
+    },
+    "/api/ElevatorController/{elevatorId}/next-requested-floor": {
+      "get": {
+        "tags": [
+          "ElevatorController"
+        ],
+        "operationId": "GetApiElevatorControllerNextRequestedFloor",
+        "parameters": [
+          {
+            "name": "elevatorId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FloorRequest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ElevatorController/request-to-floor": {
+      "post": {
+        "tags": [
+          "ElevatorController"
+        ],
+        "operationId": "PostApiElevatorControllerRequestToFloor",
+        "parameters": [
+          {
+            "name": "elevatorId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FloorRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ElevatorController/request-from-floor": {
+      "post": {
+        "tags": [
+          "ElevatorController"
+        ],
+        "operationId": "PostApiElevatorControllerRequestFromFloor",
+        "parameters": [
+          {
+            "name": "level",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FloorRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
